@@ -9,6 +9,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -23,7 +24,6 @@ import com.glassbrowser.settings.SystemSettings
 import com.glassbrowser.ui.BrowserScreen
 import com.glassbrowser.ui.GlassBrowserTheme
 import com.glassbrowser.ui.SettingsScreen
-import androidx.compose.runtime.CompositionLocalProvider
 
 /** 应用入口：这里只做"持有全局依赖"这一件事，不写业务 */
 class GlassBrowserApp : Application()
@@ -84,13 +84,24 @@ class MainActivity : ComponentActivity() {
 
             Intent.ACTION_WEB_SEARCH ->
                 intent.getStringExtra(android.app.SearchManager.QUERY)
-                    ?.let { UrlResolver.resolve(it, prefs.engine.value)?.url }
+                    ?.let { UrlResolver.resolve(it, prefs.engine.value) }
+                    ?.let { target ->
+                        when (target) {
+                            is UrlResolver.NavTarget.ToUrl -> target.url
+                            is UrlResolver.NavTarget.ToSearch -> target.url
+                        }
+                    }
 
             Intent.ACTION_SEND ->
                 intent.getStringExtra(Intent.EXTRA_TEXT)?.let { text ->
                     // 分享过来的常是"一句话 + 一个链接"，从里面揪出第一个 http(s) URL
                     FIRST_URL.find(text)?.value?.let(UrlResolver::normalize)
-                        ?: UrlResolver.resolve(text, prefs.engine.value)?.url
+                        ?: UrlResolver.resolve(text, prefs.engine.value)?.let { target ->
+                            when (target) {
+                                is UrlResolver.NavTarget.ToUrl -> target.url
+                                is UrlResolver.NavTarget.ToSearch -> target.url
+                            }
+                        }
                 }
 
             else -> null
