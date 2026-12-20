@@ -25,7 +25,7 @@ jobs:
             chmod +x ./gradlew
             ./gradlew assembleDebug
           else
-            gradle assembleDebug
+            gradle assembleDebug --no-daemon
           fi
       - name: Upload APK
         uses: actions/upload-artifact@v4
