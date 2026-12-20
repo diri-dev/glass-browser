@@ -11,7 +11,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -25,7 +25,7 @@ jobs:
             chmod +x ./gradlew
             ./gradlew assembleDebug
           else
-            gradle assembleDebug --no-daemon
+            gradle assembleDebug --no-daemon --stacktrace
           fi
       - name: Upload APK
         uses: actions/upload-artifact@v4
