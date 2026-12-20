@@ -17,7 +17,7 @@ object SystemSettings {
 
     fun openDefaultBrowserSettings(context: Context) {
         val candidates = buildList {
-            add(Intent(Settings.ACTION_MANAGE_DEFAULT_BROWSER_APPLICATION))
+            add(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS))
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                 add(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS))
             }
