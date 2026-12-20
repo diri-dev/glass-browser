@@ -1,5 +1,6 @@
 package com.glassbrowser.web
 
+import com.glassbrowser.BuildConfig
 import android.annotation.SuppressLint
 import android.graphics.Bitmap
 import android.net.Uri
