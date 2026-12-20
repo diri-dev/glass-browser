@@ -13,7 +13,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.blur.blurEffect
 import dev.chrisbanes.haze.hazeEffect
 
 /**
@@ -62,11 +61,7 @@ fun Modifier.glassSurface(
     .then(
         if (tier.supportsRealTimeBlur) {
             Modifier.hazeEffect(state = hazeState) {
-                // ⚠️ Haze 2.x 必须显式写 blurEffect 块；不写就是"有 modifier 没效果"
-                blurEffect {
-                    // Reduced 档把半径砍半：RenderEffect 的开销与半径大致正相关
-                    blurRadius = if (tier == GlassTier.Full) blurRadius else blurRadius / 2
-                }
+                this.blurRadius = if (tier == GlassTier.Full) blurRadius else blurRadius / 2
             }
         } else {
             Modifier
